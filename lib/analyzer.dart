@@ -162,7 +162,7 @@ class MediaAnalyzer {
     for (final m in RegExp(r'<meta\b[^>]*>', caseSensitive: false).allMatches(html)) {
       final tag = m.group(0) ?? '';
       final attrs = <String, String>{};
-      for (final a in RegExp(r'([\w:-]+)\s*=\s*["\']([^"\']*)["\']').allMatches(tag)) {
+      for (final a in RegExp(r"""([\w:-]+)\s*=\s*["']([^"']*)["']""").allMatches(tag)) {
         attrs[(a.group(1) ?? '').toLowerCase()] = a.group(2) ?? '';
       }
       final key = (attrs['property'] ?? attrs['name'] ?? '').toLowerCase();
@@ -205,15 +205,15 @@ class MediaAnalyzer {
     addUrl(meta['og:video:url'], 0);
     addUrl(meta['og:video'], 0);
     addUrl(meta['twitter:player:stream'], 0);
-    for (final m in RegExp(r'<video\b[^>]*\bsrc\s*=\s*["\']([^"\']+)', caseSensitive: false).allMatches(html)) {
+    for (final m in RegExp(r"""<video\b[^>]*\bsrc\s*=\s*["']([^"']+)""", caseSensitive: false).allMatches(html)) {
       addUrl(m.group(1), 0);
     }
-    for (final m in RegExp(r'<source\b[^>]*\bsrc\s*=\s*["\']([^"\']+)', caseSensitive: false).allMatches(html)) {
+    for (final m in RegExp(r"""<source\b[^>]*\bsrc\s*=\s*["']([^"']+)""", caseSensitive: false).allMatches(html)) {
       addUrl(m.group(1), 0);
     }
     addUrl(meta['og:audio:secure_url'], 1);
     addUrl(meta['og:audio'], 1);
-    for (final m in RegExp(r'<audio\b[^>]*\bsrc\s*=\s*["\']([^"\']+)', caseSensitive: false).allMatches(html)) {
+    for (final m in RegExp(r"""<audio\b[^>]*\bsrc\s*=\s*["']([^"']+)""", caseSensitive: false).allMatches(html)) {
       addUrl(m.group(1), 1);
     }
     if (thumb != null) addUrl(thumb, 2);
