@@ -23,6 +23,10 @@ jobs:
       - name: Add internet permissions
         run: |
           sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>|' android/app/src/main/AndroidManifest.xml
+      - name: Generate icon image
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tool/make_icon.py
       - name: Install dependencies
         run: flutter pub get
       - name: Generate app icon
