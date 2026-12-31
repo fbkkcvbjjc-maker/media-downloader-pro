@@ -1,2 +1,28 @@
-# media-downloader-pro
-Media Downloader Pro — Flutter Android app for allowed media downloads
+# Media Downloader Pro
+
+تطبيق أندرويد مكتوب بـ Flutter لتنزيل الوسائط من المصادر التي تسمح بذلك.
+
+## البناء
+1. Git push إلى الفرع `main` (أو شغّل Workflow من تبويب Actions).
+2. GitHub Actions يبني APK تلقائيًا.
+3. حمّل `media-downloader-pro-apk` من صفحة الـ Run.
+
+محليًا:
+```
+flutter pub get
+dart run flutter_launcher_icons
+flutter build apk --release
+```
+
+## المنصات والقيود
+- YouTube: مدعوم عبر youtube_explode_dart (فيديو/صوت/صورة مصغرة) حسب ما يسمح به المصدر.
+- الروابط المباشرة (mp4/mp3/jpg...): مدعومة.
+- المواقع التي تعرض رابط وسائط مباشر في الصفحة (og:video / og:image / video / audio): مدعومة.
+- Facebook / Instagram / TikTok / X / Vimeo / SoundCloud / Telegram: يحاول التطبيق استخراج رابط مباشر من الصفحة العامة إن وُجد؛ وإذا لم يتوفر رابط مباشر يعرض رسالة أن الرابط غير مدعوم بدل أي زر وهمي. بعض هذه المنصات يتطلب تسجيل دخول أو API رسمي ولا يقوم التطبيق بتجاوز أي حماية أو صلاحيات.
+- الصور: الصورة المصغرة لروابط YouTube وأي صورة في og:image.
+- لا يتم تنزيل محتوى خاص أو محمي؛ يرجى الالتزام بوصول المحتوى وشروط استخدام المنصات وحقوق النشر.
+
+## ملاحظات
+- قاعدة البيانات: sqflite (سجل التنزيلات والسجل).
+- مكان الحفظ الافتراضي: MediaDownloaderPro داخل مساحة التطبيق على Android.
+- الإعدادات: اللغة (عربي/إنجليزي)، الوضع (نهاري/ليلي/تلقائي)، Wi-Fi فقط، أقصى تنزيلات متزامنة، مجلد الحفظ.
